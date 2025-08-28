@@ -1,41 +1,18 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <data>
-        <!-- EasyPaisa Payment Form Template -->
-        <template id="easypaisa_form" name="EasyPaisa Payment Form">
-            <t t-call="payment.payment_form_layout">
-                <form method="post" t-att-action="api_url" accept-charset="UTF-8" class="easypaisa-payment-form">
-                    <input type="hidden" name="merchant_id" t-att-value="merchant_id"/>
-                    <input type="hidden" name="order_id" t-att-value="order_id"/>
-                    <input type="hidden" name="amount" t-att-value="amount"/>
-                    <input type="hidden" name="currency" t-att-value="currency"/>
-                    <input type="hidden" name="return_url" t-att-value="return_url"/>
-                    <input type="hidden" name="cancel_url" t-att-value="cancel_url"/>
-                    <input type="hidden" name="callback_url" t-att-value="callback_url"/>
-                    <input type="hidden" name="hash" t-att-value="hash"/>
-
-                    <noscript>
-                        <div class="text-center mt-4">
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fa fa-credit-card"></i> Pay with EasyPaisa
-                            </button>
-                        </div>
-                    </noscript>
-                </form>
-
-                <script type="text/javascript">
-                    document.addEventListener('DOMContentLoaded', function() {
-                        document.querySelector('.easypaisa-payment-form').submit();
-                    });
-                </script>
-            </t>
-        </template>
-
-        <!-- EasyPaisa Icon Template -->
-        <template id="easypaisa_icon" name="EasyPaisa Icon">
-            <span class="payment_icon_cc">
-                <img src="/payment_easypaisa/static/img/easypaisa_icon.png" alt="EasyPaisa" style="height: 24px;"/>
-            </span>
-        </template>
-    </data>
+    <record id="payment_provider_form_easypaisa" model="ir.ui.view">
+        <field name="name">payment.provider.easypaisa.form</field>
+        <field name="model">payment.provider</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="easypaisa_merchant_id"/>
+                        <field name="easypaisa_api_key"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
 </odoo>

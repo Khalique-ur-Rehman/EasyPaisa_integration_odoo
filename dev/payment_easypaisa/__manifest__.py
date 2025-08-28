@@ -1,17 +1,24 @@
 {
-    'name': 'EasyPaisa Payment Gateway',
-    'version': '17.0.1.0.0',
-    'category': 'Accounting/Payment Providers',
-    'summary': 'Payment Provider: EasyPaisa',
-    'description': """EasyPaisa Payment Gateway integration for Odoo""",
-    'depends': ['payment'],
-    'data': [
-        'views/payment_easypaisa_templates.xml',
-        'views/payment_provider_views.xml',
-        'data/payment_provider_data.xml',
+    "name": "EasyPaisa Payment Gateway",
+    "version": "1.0",
+    "category": "Accounting/Payment Acquirers",
+    "summary": "Integrate EasyPaisa as a payment acquirer",
+    "description": "EasyPaisa Payment Gateway Integration for Odoo 17.",
+    "depends": ["payment"],
+    "data": [
+        "data/payment_provider_data.xml",
+        "views/payment_easypaisa_templates.xml",
     ],
-    'installable': True,
-    'application': False,
-    'auto_install': False,
-    'license': 'LGPL-3',
+    "assets": {
+        "web.assets_frontend": [
+            # Add frontend JS/CSS if needed
+        ],
+        "web.assets_backend": [
+            # Add backend JS/CSS if needed
+        ],
+    },
+    "images": ["static/description/icon.png"],
+    "installable": True,
+    "application": False,
+    "license": "LGPL-3",
 }

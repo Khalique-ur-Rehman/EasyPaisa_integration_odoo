@@ -3,6 +3,7 @@
   <component name="VcsDirectoryMappings">
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/dev/restaurant_custom" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/dev/website_customizations" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/odoo17" vcs="Git" />
   </component>
 </project>
